@@ -126,7 +126,8 @@ const GhostCursor: React.FC<GhostCursorProps> = ({
 
       float smoke = fbm(p * iScale + r * 0.8);
       float radius = 0.5 + 0.3 * (1.0 / iScale);
-      float distFactor = 1.0 - smoothstep(0.0, radius * activity, length(p - mousePos));
+      float safeEdge = max(radius * activity, 0.001);
+      float distFactor = 1.0 - smoothstep(0.0, safeEdge, length(p - mousePos));
       float alpha = pow(smoke, 2.5) * distFactor;
 
       vec3 c1 = tint1(iBaseColor);
@@ -167,7 +168,7 @@ const GhostCursor: React.FC<GhostCursorProps> = ({
       float edgeMask = mix(1.0 - k, 1.0, distFromEdge);
 
       float outAlpha = clamp(alphaAcc * iOpacity * edgeMask, 0.0, 1.0);
-      gl_FragColor = vec4(colorAcc, outAlpha);
+      gl_FragColor = vec4(colorAcc * iOpacity * edgeMask, outAlpha);
     }
   `;
 
@@ -203,31 +204,6 @@ const GhostCursor: React.FC<GhostCursorProps> = ({
     };
   }, [grainIntensity]);
 
-  const UnpremultiplyPass = useMemo(
-    () =>
-      new ShaderPass({
-        uniforms: { tDiffuse: { value: null } },
-        vertexShader: `
-          varying vec2 vUv;
-          void main(){
-            vUv = uv;
-            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-          }
-        `,
-        fragmentShader: `
-          uniform sampler2D tDiffuse;
-          varying vec2 vUv;
-          void main(){
-            vec4 c = texture2D(tDiffuse, vUv);
-            float a = max(c.a, 1e-5);
-            vec3 straight = c.rgb / a;
-            gl_FragColor = vec4(clamp(straight, 0.0, 1.0), c.a);
-          }
-        `
-      }),
-    []
-  );
-
   function calculateScale(el: HTMLElement) {
     const r = el.getBoundingClientRect();
     const base = 600;
@@ -253,7 +229,7 @@ const GhostCursor: React.FC<GhostCursorProps> = ({
       depth: false,
       stencil: false,
       powerPreference: isTouch ? 'low-power' : 'high-performance',
-      premultipliedAlpha: false,
+      premultipliedAlpha: true,
       preserveDrawingBuffer: false
     });
     renderer.setClearColor(0x000000, 0);
@@ -316,8 +292,6 @@ const GhostCursor: React.FC<GhostCursorProps> = ({
     const filmPass = new ShaderPass(FilmGrainShader);
     filmPassRef.current = filmPass;
     composer.addPass(filmPass);
-
-    composer.addPass(UnpremultiplyPass);
 
     const resize = () => {
       if (!active) return;
