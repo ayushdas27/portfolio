@@ -10,9 +10,8 @@ Key verified details about Ayush Das:
 - Core Focus: Computer Vision, Machine Learning, Deep Learning, Remote Sensing & Satellite Imagery, and Web Development.
 - Key Projects:
   1. Agro Twin: Precision farm decision-support platform leveraging satellite data, AI, and simulation for sustainable farming and crop yield optimization. Presented at GEOIMPATHON 1.0 where Ayush's team won 3rd Prize (₹2,000 cash award, advancing through 64 teams). Live: https://agro-twin-xi.vercel.app/
-  2. Lunar Align: Multi-modal, sun-angle and scale-invariant satellite image correspondence across Chandrayaan-2 OHRC and TMC/TMC-2 imagery using RootSIFT, FLANN, and RANSAC for feature matching.
-  3. Urban Mobility Intelligence: AI-powered civic platform using bus-mounted cameras and computer vision to detect road defects, traffic congestion, and safety hazards in real-time.
-  4. Crop Health Monitoring: Satellite-based vegetation index analysis (NDVI, NDRE, EVI) using Sentinel-2 10m imagery to detect crop stress and optimize agricultural interventions.
+  2. Lunar Align: Multi-modal, sun-angle and scale-invariant satellite image correspondence across Chandrayaan-2 OHRC and TMC/TMC-2 imagery using RootSIFT, FLANN, and RANSAC for feature matching. Live: https://lunar-align.streamlit.app/
+  3. Urban Mobility Intelligence: AI-powered civic platform using bus-mounted cameras and computer vision to detect road defects, traffic congestion, and safety hazards in real-time. Live: https://urbansight.streamlit.app/
 - Technical Skills:
   - Languages: Python, C, TypeScript, JavaScript, SQL.
   - Frameworks & Libraries: OpenCV, NumPy, Streamlit, Django, MySQL.

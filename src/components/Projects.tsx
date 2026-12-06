@@ -47,7 +47,7 @@ const PROJECTS: Project[] = [
     color: "#6366F1",
     glowColor: "rgba(99, 102, 241, 0.35)",
     image: "/images/lunar-align.jpg",
-    githubUrl: "https://github.com/ayushdas27",
+    liveUrl: "https://lunar-align.streamlit.app/",
     tags: ["Chandrayaan-2", "RootSIFT", "RANSAC", "Feature Matching"],
   },
   {
@@ -60,21 +60,8 @@ const PROJECTS: Project[] = [
     color: "#0284C7",
     glowColor: "rgba(2, 132, 199, 0.35)",
     image: "/images/urban-mobility.jpg",
-    githubUrl: "https://github.com/ayushdas27",
+    liveUrl: "https://urbansight.streamlit.app/",
     tags: ["Computer Vision", "Fleet Tracking", "Defect Detection", "Smart Cities"],
-  },
-  {
-    id: "crop-health",
-    title: "Crop Health Monitoring",
-    category: "Satellite Earth Observation",
-    tagline: "Monitor Crop Health with Satellite Intelligence",
-    description:
-      "Satellite-based vegetation index analysis (NDVI, NDRE, EVI) using Sentinel-2 10m imagery to detect crop stress, map field health, and optimize agricultural interventions.",
-    color: "#16A34A",
-    glowColor: "rgba(22, 163, 74, 0.35)",
-    image: "/images/crop-health.jpg",
-    liveUrl: "https://agro-twin-xi.vercel.app/",
-    tags: ["Sentinel-2", "NDVI & NDRE", "Field Mapping", "Remote Sensing"],
   },
 ];
 
