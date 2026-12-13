@@ -59,7 +59,7 @@ export default function Home() {
           ]}
           socialItems={[
             { label: "GitHub", link: "https://github.com/ayushdas27" },
-            { label: "LinkedIn", link: "https://www.linkedin.com/in/ayushdasofficial27112007" },
+            { label: "LinkedIn", link: "https://www.linkedin.com/in/ayushdas27/" },
             { label: "Twitter", link: "https://x.com/das_ayushh" },
             { label: "Instagram", link: "https://www.instagram.com/yu.shhh_" },
           ]}

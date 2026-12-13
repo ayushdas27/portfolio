@@ -19,7 +19,7 @@ Key verified details about Ayush Das:
 - Contact & Links:
   - Email: ayushdps2020@gmail.com
   - GitHub: https://github.com/ayushdas27
-  - LinkedIn: https://www.linkedin.com/in/ayushdasofficial27112007
+  - LinkedIn: https://www.linkedin.com/in/ayushdas27/
   - Twitter / X: https://x.com/das_ayushh
   - Instagram: https://www.instagram.com/yu.shhh_
 
@@ -61,7 +61,7 @@ function getSmartFallback(query: string): string {
   }
 
   if (q.includes("contact") || q.includes("email") || q.includes("hire") || q.includes("reach")) {
-    return "You can reach Ayush directly via email at ayushdps2020@gmail.com, or connect on LinkedIn (https://www.linkedin.com/in/ayushdasofficial27112007) and GitHub (https://github.com/ayushdas27).";
+    return "You can reach Ayush directly via email at ayushdps2020@gmail.com, or connect on LinkedIn (https://www.linkedin.com/in/ayushdas27/) and GitHub (https://github.com/ayushdas27).";
   }
 
   return `Thanks for asking! I'm Ayush's AI Assistant. Ayush specializes in AI/ML, computer vision, and software engineering at SRMIST. Feel free to ask about his projects (Agro Twin, Lunar Align, Urban Mobility), his tech stack, or connect with him at ayushdps2020@gmail.com!`;
